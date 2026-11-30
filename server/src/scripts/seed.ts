@@ -1,16 +1,19 @@
 import bcrypt from "bcryptjs";
 import { connectToDatabase } from "../config/database";
 import { Booking } from "../models/Booking";
+import { Comment } from "../models/Comment";
 import { Organization } from "../models/Organization";
 import { Project } from "../models/Project";
 import { Task } from "../models/Task";
 import { User } from "../models/User";
+import { deleteTask } from "../services/taskService";
 
 const seed = async () => {
   await connectToDatabase();
 
   await Promise.all([
     Booking.deleteMany({}),
+    Comment.deleteMany({}),
     Task.deleteMany({}),
     Project.deleteMany({}),
     User.deleteMany({}),
@@ -72,7 +75,7 @@ const seed = async () => {
     },
   ]);
 
-  await Task.create([
+  const tasks = await Task.create([
     {
       organizationId: organization._id,
       projectId: projectOne._id,
@@ -82,6 +85,7 @@ const seed = async () => {
       priority: "medium",
       assignedTo: member._id,
       dueDate: new Date("2026-04-08T17:00:00.000Z"),
+      createdAt: new Date("2026-04-05T12:00:00.000Z"),
     },
     {
       organizationId: organization._id,
@@ -92,6 +96,7 @@ const seed = async () => {
       priority: "high",
       assignedTo: admin._id,
       dueDate: new Date("2026-04-10T16:00:00.000Z"),
+      createdAt: new Date("2026-04-04T12:00:00.000Z"),
     },
     {
       organizationId: organization._id,
@@ -102,6 +107,7 @@ const seed = async () => {
       priority: "high",
       assignedTo: owner._id,
       dueDate: new Date("2026-04-12T18:00:00.000Z"),
+      createdAt: new Date("2026-04-03T12:00:00.000Z"),
     },
     {
       organizationId: organization._id,
@@ -112,6 +118,7 @@ const seed = async () => {
       priority: "low",
       assignedTo: member._id,
       dueDate: new Date("2026-04-04T15:00:00.000Z"),
+      createdAt: new Date("2026-04-02T12:00:00.000Z"),
     },
     {
       organizationId: organization._id,
@@ -122,8 +129,78 @@ const seed = async () => {
       priority: "medium",
       assignedTo: owner._id,
       dueDate: new Date("2026-04-15T19:00:00.000Z"),
+      createdAt: new Date("2026-04-01T12:00:00.000Z"),
     },
   ]);
+
+  await Comment.create([
+    {
+      organizationId: organization._id,
+      taskId: tasks[0]._id,
+      authorId: member._id,
+      content: "I will document the navigation issues and share them with the team.",
+    },
+    {
+      organizationId: organization._id,
+      taskId: tasks[0]._id,
+      authorId: admin._id,
+      content: "Please include the stale routes in the audit.",
+    },
+    {
+      organizationId: organization._id,
+      taskId: tasks[1]._id,
+      authorId: owner._id,
+      content: "The milestone plan should include a review checkpoint.",
+    },
+    {
+      organizationId: organization._id,
+      taskId: tasks[2]._id,
+      authorId: member._id,
+      content: "I have added the approval steps to the access-rules draft.",
+    },
+  ]);
+
+  const deletedAuthor = await User.create({
+    firstName: "Deleted",
+    lastName: "Commenter",
+    email: "deleted-commenter@workspacehub.dev",
+    passwordHash,
+    organizationId: organization._id,
+    role: "member",
+  });
+
+  await Comment.create({
+    organizationId: organization._id,
+    taskId: tasks[0]._id,
+    authorId: deletedAuthor._id,
+    content: "This comment remains after its author account is removed.",
+  });
+  await User.deleteOne({ _id: deletedAuthor._id });
+
+  const deletedTask = await Task.create({
+    organizationId: organization._id,
+    projectId: projectOne._id,
+    title: "Task with a surviving comment",
+    description: "This task is deleted directly after a comment is added.",
+    status: "todo",
+    priority: "low",
+    assignedTo: member._id,
+  });
+
+  await Comment.create({
+    organizationId: organization._id,
+    taskId: deletedTask._id,
+    authorId: member._id,
+    content: "This comment remains after its task is removed.",
+  });
+  await deleteTask(
+    {
+      userId: String(owner._id),
+      organizationId: String(organization._id),
+      role: owner.role,
+    },
+    String(deletedTask._id),
+  );
 
   await Booking.create([
     {
