@@ -12,7 +12,7 @@ WorkspaceHub helps organizations manage projects and tasks, while giving teams a
 
 # Live Link
 
-[Open WorkspaceHub](https://ai-se-project-workspacehub-kc7e-720qpcjj7-aise8.vercel.app/login)
+[Open WorkspaceHub](https://ai-se-project-workspacehub-kc7e.vercel.app/)
 
 ## Tech Stack
 
