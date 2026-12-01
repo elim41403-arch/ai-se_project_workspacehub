@@ -21,5 +21,17 @@ export const errorHandler = (
     return sendError(res, "Resource not found", 404);
   }
 
+  if (typeof error === "object" && error !== null && "type" in error) {
+    const parserError = error as { type?: unknown };
+
+    if (parserError.type === "entity.parse.failed") {
+      return sendError(res, "Malformed JSON request body", 400);
+    }
+
+    if (parserError.type === "entity.too.large") {
+      return sendError(res, "Request body is too large", 413);
+    }
+  }
+
   return sendError(res, "Internal server error", 500);
 };

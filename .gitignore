@@ -13,5 +13,6 @@ coverage
 
 .env
 
-
+mcp.json
+postman
 

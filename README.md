@@ -1,10 +1,20 @@
-# WorkspaceHub
+## WorkspaceHub
 
-WorkspaceHub is a project in TripleTen's AI Software Engineering program. It is a full-stack MERN application built with TypeScript on both the client and server. It supports multi-tenant organizations, role-based access, projects, tasks, bookings, and per-organization feature flags. 
+WorkspaceHub helps organizations manage projects and tasks, while giving teams a place to coordinate through task comments. Role-based permissions give owners and admins additional control, while members can access shared work and collaborate with their team.
 
-Students are given this as starting code and, over the course of two sprints, accomplish a number of fixes, refactorings, and new features. The focus of these sprints is on safely and effectively using AI in an existing codebase.
+# Features
 
-## Starting stack
+- List for Tasks and Projects
+- A comment section for tasks
+- Dashboard Member Previews
+- Form Validations
+- Role-Aware UI
+
+# Live Link
+
+[Open WorkspaceHub](https://ai-se-project-workspacehub-kc7e.vercel.app/)
+
+## Tech Stack
 
 - React + Vite + TypeScript
 - Tailwind CSS
@@ -12,6 +22,7 @@ Students are given this as starting code and, over the course of two sprints, ac
 - MongoDB + Mongoose
 - JWT authentication
 - Context API for client state
+- Vercel
 
 ## Project Structure
 
@@ -21,7 +32,7 @@ workspacehub/
   server/
 ```
 
-## Setup
+## Setup for Local Machines
 
 1. Install dependencies:
 
@@ -80,6 +91,8 @@ The seed script creates one organization with these users:
 - `npm run dev:client`
 - `npm run build`
 - `npm run seed`
+- `npm run typecheck`
+- `npm run lint`
 
 ## Notes
 

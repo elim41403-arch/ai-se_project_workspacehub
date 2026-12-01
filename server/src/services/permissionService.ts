@@ -25,6 +25,13 @@ export const canManageBooking = (
   return isPrivilegedRole(actor.role) || actor.userId === String(createdBy);
 };
 
+export const canManageComment = (
+  actor: AuthPayload,
+  authorId: string,
+): boolean => {
+  return isPrivilegedRole(actor.role) || actor.userId === authorId;
+};
+
 export const canDeleteResource = (actor: AuthPayload): boolean => {
   return isPrivilegedRole(actor.role);
 };

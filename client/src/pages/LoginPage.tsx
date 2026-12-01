@@ -39,9 +39,12 @@ export const LoginPage = () => {
         <p className="text-sm uppercase text-brand">WorkspaceHub</p>
         <h1 className="mt-3 text-3xl font-semibold text-ink">Sign in</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Use the seeded demo accounts or register a new organization.
+          Use the seeded demo accounts or register a new organization
         </p>
-        <form className="mt-8 space-y-4" onSubmit={handleSubmit}>
+        <form
+          className="mt-8 space-y-4"
+          onSubmit={(event) => void handleSubmit(event)}
+        >
           <div>
             <label className="mb-1 block text-sm font-medium text-slate-700">
               Email
